@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoría de Factorización</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- MathJax -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+        </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header class="glass-panel main-header">
+        <h1>Factorización</h1>
+        <p class="subtitle"> 9° Grado</p>
+    </header>
+
+    <main>
+        <!-- SECCIÓN 0: PREVIOS -->
+        <section class="glass-panel concept-section">
+            <h2>1. Repaso de Conocimientos Previos <span>(El Calentamiento)</span></h2>
+            <p>Antes de entrar a la factorización, dominar estos tres pilares evitará frustraciones.</p>
+
+            <div class="grid-2">
+                <div class="card full-width">
+                    <h3>1. Leyes de los Signos (Suma vs. Multiplicación)</h3>
+                    <p>El error más común es confundir cuándo sumar y cuándo multiplicar signos.</p>
+                    <div class="grid-2" style="margin-top: 1rem;">
+                        <div>
+                            <h4>Suma y Resta</h4>
+                            <ul>
+                                <li style="margin-bottom: 0.5rem"><strong>Signos iguales:</strong> Se suman y se mantiene el signo.<br>Ej: $-3 - 5 = -8$</li>
+                                <li><strong>Signos diferentes:</strong> Se restan y se coloca el signo del número mayor.<br>Ej: $-7 + 10 = +3$</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>Multiplicación y División</h4>
+                            <ul>
+                                <li style="margin-bottom: 0.5rem"><strong>Signos iguales:</strong> Da Positivo $(+)$.<br>Ej: $(-4) \cdot (-2) = +8$</li>
+                                <li><strong>Signos diferentes:</strong> Da Negativo $(-)$.<br>Ej: $(-5) \cdot (3) = -15$</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2. Leyes de Exponentes</h3>
+                    <p>Las letras también se operan. La regla de oro:</p>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem">
+                        <li><strong>Multiplicar:</strong> Suma exponentes $\rightarrow x^2 \cdot x^3 = x^5$</li>
+                        <li><strong>Dividir:</strong> Resta exponentes $\rightarrow \frac{x^7}{x^3} = x^4$</li>
+                        <li><strong>Potencias:</strong> Multiplica exponentes $\rightarrow (x^3)^2 = x^6$</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>3. Raíces de Monomios</h3>
+                    <p>Para extraer raíces a las letras, <strong>divide el exponente</strong> entre el índice de la raíz (2 para cuadrada, 3 para cúbica).</p>
+                    <div class="math-block">$$\sqrt{16x^6} = 4x^3 \quad (\text{porque } 6 \div 2 = 3)$$</div>
+                    <div class="math-block">$$\sqrt[3]{8x^{12}} = 2x^4 \quad (\text{porque } 12 \div 3 = 4)$$</div>
+                </div>
+
+                <div class="card full-width alert-card">
+                    <h3>4. Paso Cero: Factor Común</h3>
+                    <p>Antes de aplicar cualquier método nuevo, <strong>siempre verifica si la expresión tiene un factor común</strong>. Se busca el número mayor que divida a todos (MCD) y la letra repetida con el exponente más pequeño.</p>
+                    <div class="example-step">
+                        <strong>Ejemplo:</strong> $6x^3 - 9x^2$ <br><br>
+                        - Factor numérico (MCD de $6$ y $9$): $3$<br>
+                        - Factor literal (la menor $x$): $x^2$<br>
+                        - Factor común total: $3x^2$<br><br>
+                        <strong>Resultado:</strong> $3x^2(2x - 3)$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: DIFERENCIA DE CUADRADOS -->
+        <section class="glass-panel concept-section">
+            <h2>2. Diferencia de Cuadrados Perfectos</h2>
+            <div class="algorithm-box">
+                <h4>Algoritmo General</h4>
+                <ol>
+                    <li>Verifica que sean <strong>dos términos</strong> restándose.</li>
+                    <li>Saca la raíz cuadrada del primer término.</li>
+                    <li>Saca la raíz cuadrada del segundo término.</li>
+                    <li>Escribe dos paréntesis: uno sumando esas raíces y otro restándolas.</li>
+                </ol>
+                <div class="math-block">$$a^2 - b^2 = (a - b)(a + b)$$</div>
+            </div>
+
+            <h3>Variantes Comunes</h3>
+            <div class="grid-2">
+                <div class="example-card">
+                    <h4>Básico</h4>
+                    <p>$$x^2 - 36 = (x - 6)(x + 6)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Con coeficientes en ambos</h4>
+                    <p>$$49m^2 - 64 = (7m - 8)(7m + 8)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Con el número primero</h4>
+                    <p>$$100 - y^2 = (10 - y)(10 + y)$$</p>
+                </div>
+                <div class="example-card warning-card">
+                    <h4>Exponentes Mayores (Pares)</h4>
+                    <p>$$x^4 - 81 = (x^2 - 9)(x^2 + 9)$$</p>
+                    <p class="small-text">Ojo: El primer factor es otra diferencia de cuadrados.</p>
+                    <p>Respuesta final: $$(x - 3)(x + 3)(x^2 + 9)$$</p>
+                </div>
+            </div>
+
+            <h3>Práctica</h3>
+            <div class="practice-grid" id="practice-1">
+                <!-- Generados vía JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: CUBOS -->
+        <section class="glass-panel concept-section">
+            <h2>3. Suma o Diferencia de Cubos Perfectos</h2>
+            <div class="algorithm-box">
+                <h4>Algoritmo General</h4>
+                <ol>
+                    <li>Verifica que sean <strong>dos términos</strong> (sumados o restados) con raíz cúbica exacta.
+                    </li>
+                    <li>Extrae las raíces cúbicas para armar un paréntesis pequeño con el mismo signo original.</li>
+                    <li>Arma un paréntesis grande: (1° al cuadrado), (1° $\times$ 2° con <strong>signo
+                            contrario</strong>), (2° al cuadrado siempre positivo).</li>
+                </ol>
+                <div class="math-block">$$a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)$$</div>
+            </div>
+
+            <h3>Variantes Comunes</h3>
+            <div class="grid-2">
+                <div class="example-card">
+                    <h4>Suma básica</h4>
+                    <p>$$x^3 + 64$$</p>
+                    <p>Raíces: $x$ y $4$.</p>
+                    <p>$$(x + 4)(x^2 - 4x + 16)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Diferencia básica</h4>
+                    <p>$$m^3 - 125$$</p>
+                    <p>Raíces: $m$ y $5$.</p>
+                    <p>$$(m - 5)(m^2 + 5m + 25)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Coeficientes en ambas partes</h4>
+                    <p>$$8a^3 - 27b^3$$</p>
+                    <p>$$(2a - 3b)(4a^2 + 6ab + 9b^2)$$</p>
+                </div>
+                <div class="example-card warning-card">
+                    <h4>Con el 1 ($\sqrt[3]{1} = 1$)</h4>
+                    <p>$$1 + 216x^3$$</p>
+                    <p>$$(1 + 6x)(1 - 6x + 36x^2)$$</p>
+                </div>
+            </div>
+
+            <h3>Práctica</h3>
+            <div class="practice-grid" id="practice-2">
+                <!-- Generados vía JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: TRINOMIO X2 -->
+        <section class="glass-panel concept-section">
+            <h2>4. Trinomio de la forma $x^2 + bx + c$</h2>
+            <div class="algorithm-box">
+                <h4>Algoritmo General</h4>
+                <ol>
+                    <li>Abre dos paréntesis y coloca la raíz del primer término ($x$) en ambos.</li>
+                    <li>El primer signo se copia igual. El segundo es la <strong>multiplicación</strong> de los signos
+                        del trinomio.</li>
+                    <li>Busca dos números que multiplicados den $c$ y sumados/restados (según signos) den $b$. El mayor
+                        se coloca primero.</li>
+                </ol>
+            </div>
+
+            <h3>Los 4 Escenarios de Signos</h3>
+            <div class="grid-2">
+                <div class="example-card">
+                    <h4>Todo positivo $(+, +)$</h4>
+                    <p>Se suman.</p>
+                    <p>$$x^2 + 7x + 10 = (x + 5)(x + 2)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Medio negativo, final positivo $(-, +)$</h4>
+                    <p>Ambos negativos. Se suman.</p>
+                    <p>$$x^2 - 9x + 20 = (x - 5)(x - 4)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Medio positivo, final negativo $(+, -)$</h4>
+                    <p>Signos distintos. Se restan (Mayor es $+$).</p>
+                    <p>$$x^2 + 3x - 18 = (x + 6)(x - 3)$$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Todo negativo $(-, -)$</h4>
+                    <p>Signos distintos. Se restan (Mayor es $-$).</p>
+                    <p>$$x^2 - 4x - 12 = (x - 6)(x + 2)$$</p>
+                </div>
+            </div>
+
+            <h3>Práctica</h3>
+            <div class="practice-grid" id="practice-3">
+                <!-- Generados vía JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: TRINOMIO AX2 -->
+        <section class="glass-panel concept-section">
+            <h2>5. Trinomio de la forma $ax^2 + bx + c$</h2>
+            <div class="algorithm-box">
+                <h4>Algoritmo General (Método del Aspa)</h4>
+                <ol>
+                    <li>Descompón el primer término ($ax^2$) en dos factores verticales.</li>
+                    <li>Descompón el tercer término ($c$) en dos factores verticales.</li>
+                    <li>Multiplica en cruz (aspa) y suma los resultados. Debe dar exacto el término central ($bx$). Si
+                        no, cambia los números o los signos y repite.</li>
+                    <li>La respuesta se escribe tomando los factores en línea recta horizontal.</li>
+                </ol>
+            </div>
+
+            <h3>Variantes</h3>
+            <div class="grid-2">
+                <div class="example-card">
+                    <h4>Coeficiente Inicial Primo</h4>
+                    <p>$$3x^2 + 8x + 5$$</p>
+                    <p>Factores: $(3x, x)$ y $(5, 1)$</p>
+                    <p>Aspa: $3x(1) + x(5) = 8x$</p>
+                    <p>Respuesta: $(3x + 5)(x + 1)$</p>
+                </div>
+                <div class="example-card">
+                    <h4>Con Signos Negativos</h4>
+                    <p>$$2x^2 - 5x - 3$$</p>
+                    <p>Factores: $(2x, x)$ y $(1, -3)$</p>
+                    <p>Aspa: $2x(-3) + x(1) = -5x$</p>
+                    <p>Respuesta: $(2x + 1)(x - 3)$</p>
+                </div>
+                <div class="example-card full-width warning-card">
+                    <h4>Coeficiente Compuesto (Requiere más intentos)</h4>
+                    <p>$$6x^2 + 7x + 2$$</p>
+                    <p>$6x^2$ puede ser $(6x)(x)$ o $(3x)(2x)$. Probamos $(3x)(2x)$. El $2$ es $(2)(1)$.</p>
+                    <p>Aspa: $3x(1) + 2x(2) = 3x + 4x = 7x$.</p>
+                    <p>Respuesta: $(3x + 2)(2x + 1)$</p>
+                </div>
+            </div>
+
+            <h3>Práctica</h3>
+            <div class="practice-grid" id="practice-4">
+                <!-- Generados vía JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: MÉTODOS ALTERNATIVOS -->
+        <section class="glass-panel concept-section">
+            <h2>6. Métodos Alternativos <span>(Plan de Rescate)</span></h2>
+            <p>A veces los métodos visuales o de aspa pueden fallar o ser muy complejos. Aquí tienes los métodos
+                infalibles.</p>
+
+            <div class="alternative-methods">
+                <div class="alt-card">
+                    <h3>Fórmula Cuadrática General</h3>
+                    <p>Ideal si el aspa se pone muy difícil en un $ax^2 + bx + c$. Las raíces (soluciones) $x_1$ y $x_2$
+                        te dan los factores $(x - x_1)(x - x_2)$.</p>
+                    <div class="math-block">$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$</div>
+                    <div class="example-step">
+                        <strong>Ejemplo:</strong> $2x^2 - 5x - 3$ <br>
+                        $a=2, b=-5, c=-3$<br>
+                        $$x = \frac{5 \pm \sqrt{25 - 4(2)(-3)}}{4} = \frac{5 \pm \sqrt{49}}{4} = \frac{5 \pm 7}{4}$$<br>
+                        $x_1 = 3 \rightarrow (x - 3)$ <br>
+                        $x_2 = -\frac{1}{2} \rightarrow (x + \frac{1}{2}) \rightarrow (2x + 1)$<br>
+                        Respuesta: $(2x + 1)(x - 3)$
+                    </div>
+                </div>
+
+                <div class="alt-card">
+                    <h3>Completar el Cuadrado</h3>
+                    <p>Útil para convertir trinomios en diferencias de cuadrados y hallar vértices de parábolas.</p>
+                    <ol>
+                        <li>Asegura $a=1$. Para $x^2 + 6x + 5$:</li>
+                        <li>Suma y resta $(\frac{b}{2})^2$: $x^2 + 6x + 9 - 9 + 5$</li>
+                        <li>Factoriza el trinomio cuadrado perfecto: $(x + 3)^2 - 4$</li>
+                        <li>Aplica diferencia de cuadrados: $[(x+3) - 2][(x+3) + 2] = (x+1)(x+5)$</li>
+                    </ol>
+                </div>
+
+                <div class="alt-card">
+                    <h3>Regla de Ruffini (División Sintética)</h3>
+                    <p>Indispensable cuando el exponente es mayor a 2 ($x^3, x^4$). Permite evaluar posibles raíces
+                        (divisores del último término) y reducir el polinomio.</p>
+                    <p>Se colocan los coeficientes y se evalúa. Si el residuo es 0, has encontrado un factor.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Desarrollado para dominar el álgebra 🚀</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
